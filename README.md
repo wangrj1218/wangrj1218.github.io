@@ -1,4 +1,4 @@
-https://wangrj1218.github.io/ ｜ https://gitee.com/wangruijia7/2025-front-final-project
+**https://wangrj1218.github.io/** ｜ **https://gitee.com/wangruijia7/2025-front-final-project**
 网页部署
 
 # iPhone 页面静态复刻 · 完整版 README
