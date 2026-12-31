@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone - Apple (中国大陆)</title>
+<meta name="description" content="iPhone 全系产品，静态页面复刻。">
+<style>
+:root{
+  --nav-height:44px;
+  --text:#1d1d1f;
+  --text-secondary:#6e6e73;
+  --bg:#ffffff;
+  --bg-alt:#f5f5f7;
+  --link:#0066cc;
+  --blue:#0071e3;
+  --blue-hover:#0077ed;
+  --line:#d2d2d7;
+  --badge-new:#b64400;
+  --nav-bg:rgba(0,0,0,.8);
+  --nav-fg:rgba(255,255,255,.8);
+  --radius-tile:28px;
+  --radius-card:24px;
+  --font-display:"SF Pro Display","SF Pro SC","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+  --font-text:"SF Pro Text","SF Pro SC","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-text);
+  font-size:17px;
+  line-height:1.47059;
+  letter-spacing:-.022em;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%}
+:focus-visible{outline:2px solid #0071e3;outline-offset:3px}
+.visuallyhidden{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+.viewport-content{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 24px;
+}
+
+/* ============================================================
+   1. 全局导航
+   ============================================================ */
+.globalnav{
+  position:sticky;
+  top:0;
+  z-index:9999;
+  height:var(--nav-height);
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+}
+.globalnav-content{
+  max-width:1024px;
+  height:100%;
+  margin:0 auto;
+  padding:0 22px;
+}
+.globalnav-list{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:100%;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.globalnav-link{
+  display:flex;
+  align-items:center;
+  height:var(--nav-height);
+  padding:0 8px;
+  color:var(--nav-fg);
+  font-size:12px;
+  line-height:1;
+  letter-spacing:-.01em;
+  text-decoration:none;
+  transition:color .3s cubic-bezier(0,0,.5,1);
+}
+.globalnav-link:hover{color:#fff;text-decoration:none}
+.globalnav-link svg{display:block;fill:currentColor}
+
+/* ============================================================
+   2. 促销条
+   ============================================================ */
+.ribbon{
+  background:var(--bg-alt);
+  padding:16px 24px;
+  text-align:center;
+  font-size:14px;
+  line-height:1.4285914286;
+  letter-spacing:-.016em;
+}
+.ribbon p{margin:0}
+.ribbon-link{white-space:nowrap;margin-left:.3em}
+.ribbon-link::after{
+  content:"";
+  display:inline-block;
+  width:7px;height:7px;
+  margin-left:6px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(-45deg) translateY(-1px);
+}
+
+/* ============================================================
+   3. 页头标题
+   ============================================================ */
+.section-hero{padding-top:56px}
+.page-header-title{
+  margin:0;
+  text-align:center;
+  font-family:var(--font-display);
+  font-size:80px;
+  line-height:1.05;
+  font-weight:600;
+  letter-spacing:-.015em;
+}
+
+/* ============================================================
+   4. 机型导航
+   ============================================================ */
+.chapternav{
+  position:sticky;
+  top:var(--nav-height);
+  z-index:900;
+  margin-top:24px;
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  backdrop-filter:saturate(180%) blur(20px);
+}
+.chapternav-wrap{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 24px;
+}
+.product-list-wrap{position:relative}
+.product-list{
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  margin:0;
+  padding:18px 0;
+  list-style:none;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+}
+.product-list::-webkit-scrollbar{display:none}
+.product-wrap{
+  display:flex;
+  align-items:flex-end;
+  flex:0 0 auto;
+  scroll-snap-align:start;
+}
+.product-link{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-width:77px;
+  padding:0 14px 12px;
+  border-radius:20px;
+  color:var(--text);
+  text-decoration:none;
+  transition:opacity .3s cubic-bezier(0,0,.5,1);
+}
+.product-link:hover{text-decoration:none;opacity:.72}
+.product-image img{display:block;height:62px;width:auto}
+.chapternav-label{
+  margin:0;
+  padding-top:9px;
+  text-align:center;
+  font-size:14px;
+  line-height:1.4285914286;
+  font-weight:600;
+  letter-spacing:-.016em;
+  white-space:nowrap;
+}
+.badge-new{
+  display:inline;
+  margin-left:4px;
+  font-size:12px;
+  line-height:1.3333733333;
+  font-weight:600;
+  letter-spacing:-.01em;
+  color:var(--badge-new);
+}
+
+/* ============================================================
+   5. 主视觉卡片
+   ------------------------------------------------------------
+   关键修复：
+   - tile 容器为 1260/680 宽幅
+   - 图片必须用 object-fit:cover + object-position:center
+   - 同时给 tile 加纯色背景兜底，图片加载前/加载失败时也不露白
+   ============================================================ */
+.gallery{
+  margin-top:12px;
+  padding-bottom:80px;
+}
+.tile-set{
+  display:grid;
+  gap:12px;
+  max-width:1260px;
+  margin:0 auto;
+  padding:0 12px;
+  list-style:none;
+}
+.tile{
+  position:relative;
+  aspect-ratio:1260 / 680;
+  overflow:hidden;
+  border-radius:var(--radius-tile);
+  background:var(--bg-alt);
+  color:var(--text);
+  isolation:isolate;
+}
+.tile--dark{background:#000;color:#f5f5f7}
+.tile-media{position:absolute;inset:0;z-index:1}
+.tile-media img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.caption-container{
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:center;
+  padding:38px 48px;
+  text-align:center;
+}
+.caption-inner{width:100%;max-width:820px}
+.caption-headline{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:56px;
+  line-height:1.0714285714;
+  font-weight:600;
+  letter-spacing:-.005em;
+}
+.caption-body{
+  margin:6px 0 0;
+  font-family:var(--font-display);
+  font-size:28px;
+  line-height:1.1428571429;
+  font-weight:400;
+  letter-spacing:.007em;
+}
+.caption-ctas{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  margin-top:24px;
+}
+.caption-ctas a{font-size:17px;line-height:20px}
+.button-elevated{
+  display:inline-block;
+  min-width:70px;
+  padding:12px 22px;
+  border-radius:980px;
+  background:var(--blue);
+  color:#fff;
+  font-weight:400;
+  letter-spacing:-.022em;
+  text-decoration:none;
+  transition:background-color .2s;
+}
+.button-elevated:hover{background:var(--blue-hover);text-decoration:none}
+.tile--dark .button-elevated{background:#fff;color:#000}
+.tile--dark .button-elevated:hover{background:rgba(255,255,255,.85)}
+.icon-wrapper{
+  display:inline-flex;
+  align-items:center;
+  padding:12px 0;
+  color:var(--link);
+  text-decoration:none;
+}
+.tile--dark .icon-wrapper{color:#fff}
+.icon-wrapper:hover{text-decoration:underline}
+.icon-after{
+  width:8px;
+  height:8px;
+  margin-left:8px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(-45deg) translateY(-1px);
+}
+
+/* ============================================================
+   6. 通用区块与标题
+   ============================================================ */
+.section{padding:80px 0}
+section[id]{scroll-margin-top:170px}
+.section--alt{background:var(--bg-alt)}
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  margin-bottom:40px;
+}
+.section-head h2,
+.section-title{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:48px;
+  line-height:1.0834933333;
+  font-weight:600;
+  letter-spacing:-.003em;
+}
+.section-lead{
+  margin:14px 0 0;
+  max-width:700px;
+  font-size:21px;
+  line-height:1.381002381;
+  font-weight:400;
+  letter-spacing:.011em;
+  color:var(--text-secondary);
+}
+.section-head-link{
+  display:inline-flex;
+  align-items:center;
+  flex:0 0 auto;
+  padding-bottom:3px;
+  font-size:17px;
+  line-height:1.2353641176;
+  white-space:nowrap;
+}
+.section-head-link::after{
+  content:"";
+  width:8px;height:8px;
+  margin-left:7px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(-45deg) translateY(-1px);
+}
+
+/* ============================================================
+   7. 全系产品
+   ============================================================ */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.product-card{
+  display:flex;
+  flex-direction:column;
+  padding:32px 24px 28px;
+  background:#fff;
+  border-radius:var(--radius-card);
+  text-align:center;
+}
+.product-card:hover{box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.product-card-badge{
+  min-height:18px;
+  font-size:12px;
+  line-height:1.3333733333;
+  font-weight:600;
+  color:var(--badge-new);
+}
+.product-card h3{
+  margin:2px 0 0;
+  font-family:var(--font-display);
+  font-size:26px;
+  line-height:1.15;
+  font-weight:600;
+  letter-spacing:.004em;
+}
+.product-card-media{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:270px;
+  margin:18px 0 22px;
+}
+.product-card-media img{
+  display:block;
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+.product-card-desc{
+  margin:0 auto;
+  max-width:290px;
+  min-height:44px;
+  font-size:15px;
+  line-height:1.4666666667;
+  letter-spacing:-.022em;
+  color:var(--text);
+}
+.product-card-footnote{
+  margin:6px 0 0;
+  font-size:12px;
+  line-height:1.3333733333;
+  color:var(--text-secondary);
+}
+.product-card-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:auto;
+  padding-top:22px;
+}
+.btn-pill{
+  display:inline-block;
+  padding:9px 17px;
+  border-radius:980px;
+  background:var(--blue);
+  color:#fff;
+  font-size:14px;
+  line-height:1.2858342857;
+  letter-spacing:-.016em;
+  text-decoration:none;
+  transition:background-color .2s;
+}
+.btn-pill:hover{background:var(--blue-hover);text-decoration:none}
+.btn-ghost{
+  display:inline-block;
+  padding:8px 16px;
+  border:1px solid var(--blue);
+  border-radius:980px;
+  color:var(--blue);
+  font-size:14px;
+  line-height:1.2858342857;
+  letter-spacing:-.016em;
+  text-decoration:none;
+  transition:background-color .2s;
+}
+.btn-ghost:hover{background:#f0f7ff;text-decoration:none}
+
+/* ============================================================
+   8. 购买好处
+   ============================================================ */
+.benefit-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.benefit-card{
+  display:flex;
+  flex-direction:column;
+  background:var(--bg-alt);
+  border-radius:var(--radius-card);
+  overflow:hidden;
+}
+.benefit-media{overflow:hidden}
+.benefit-media img{
+  display:block;
+  width:100%;
+  aspect-ratio:372 / 284;
+  object-fit:cover;
+}
+.benefit-body{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  padding:24px 26px 28px;
+}
+.benefit-body h3{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:21px;
+  line-height:1.1904761905;
+  font-weight:600;
+  letter-spacing:.011em;
+}
+.benefit-body p{
+  margin:8px 0 0;
+  font-size:14px;
+  line-height:1.4285914286;
+  letter-spacing:-.016em;
+  color:var(--text-secondary);
+}
+.benefit-link{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  margin-top:auto;
+  padding-top:16px;
+  font-size:14px;
+  line-height:1.2858342857;
+  letter-spacing:-.016em;
+}
+.benefit-link::after{
+  content:"";
+  width:7px;height:7px;
+  margin-left:6px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(-45deg) translateY(-1px);
+}
+
+/* ============================================================
+   9. 升级横幅
+   ============================================================ */
+.upgrade-card{
+  position:relative;
+  min-height:420px;
+  overflow:hidden;
+  border-radius:var(--radius-tile);
+  background:#f5f5f7;
+}
+.upgrade-card > picture{
+  position:absolute;
+  inset:0;
+  display:block;
+}
+.upgrade-card picture img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.upgrade-copy{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  max-width:520px;
+  min-height:420px;
+  padding:56px 64px;
+}
+.upgrade-copy h2{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:48px;
+  line-height:1.0834933333;
+  font-weight:600;
+  letter-spacing:-.003em;
+}
+.upgrade-copy p{
+  margin:10px 0 0;
+  font-size:24px;
+  line-height:1.2083733333;
+  letter-spacing:.009em;
+}
+.upgrade-copy .link-cta{
+  display:inline-flex;
+  align-items:center;
+  margin-top:22px;
+  font-size:17px;
+}
+.upgrade-copy .link-cta::after{
+  content:"";
+  width:8px;height:8px;
+  margin-left:7px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(-45deg) translateY(-1px);
+}
+
+/* ============================================================
+   10. 了解 iPhone
+   ============================================================ */
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.feature-card{
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border-radius:var(--radius-card);
+  background:var(--bg-alt);
+}
+.feature-media img{
+  display:block;
+  width:100%;
+  aspect-ratio:16 / 9;
+  object-fit:cover;
+}
+.feature-body{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  padding:30px 32px 32px;
+}
+.feature-eyebrow{
+  margin:0 0 4px;
+  font-size:14px;
+  line-height:1.4285914286;
+  font-weight:600;
+  letter-spacing:-.016em;
+  color:var(--text-secondary);
+}
+.feature-body h3{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:28px;
+  line-height:1.1428571429;
+  font-weight:600;
+  letter-spacing:.007em;
+}
+.feature-body p{
+  margin:10px 0 0;
+  font-size:15px;
+  line-height:1.4666666667;
+  letter-spacing:-.022em;
+  color:var(--text-secondary);
+}
+.feature-body .feature-link{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  margin-top:auto;
+  padding-top:18px;
+  font-size:14px;
+  line-height:1.2858342857;
+  letter-spacing:-.016em;
+}
+.feature-body .feature-link::after{
+  content:"";
+  width:7px;height:7px;
+  margin-left:6px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(-45deg) translateY(-1px);
+}
+
+/* ============================================================
+   11. 配件 / 拍档
+   ============================================================ */
+.essential-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.essential-card{
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border-radius:var(--radius-card);
+  background:var(--bg-alt);
+}
+.essential-card img{
+  display:block;
+  width:100%;
+  aspect-ratio:620 / 452;
+  object-fit:cover;
+}
+.essential-body{padding:28px 30px 30px}
+.essential-body h3{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:28px;
+  line-height:1.1428571429;
+  font-weight:600;
+  letter-spacing:.007em;
+}
+.essential-body p{
+  margin:8px 0 0;
+  font-size:15px;
+  line-height:1.4666666667;
+  letter-spacing:-.022em;
+  color:var(--text-secondary);
+}
+.essential-body .feature-link{
+  display:inline-flex;
+  align-items:center;
+  margin-top:16px;
+  font-size:14px;
+}
+.essential-body .feature-link::after{
+  content:"";
+  width:7px;height:7px;
+  margin-left:6px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(-45deg) translateY(-1px);
+}
+
+.partner-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.partner-card{
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border-radius:var(--radius-card);
+  background:#fff;
+}
+.partner-card img{
+  display:block;
+  width:100%;
+  aspect-ratio:4 / 3;
+  object-fit:cover;
+}
+.partner-card--watch img{object-position:center 72%}
+.partner-card--airpods img{object-position:center 72%}
+.partner-body{padding:24px 26px 28px}
+.partner-body h3{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:21px;
+  line-height:1.1904761905;
+  font-weight:600;
+  letter-spacing:.011em;
+}
+.partner-body p{
+  margin:8px 0 0;
+  font-size:14px;
+  line-height:1.4285914286;
+  letter-spacing:-.016em;
+  color:var(--text-secondary);
+}
+
+/* ============================================================
+   12. 法律说明与页脚
+   ============================================================ */
+.footnotes{
+  max-width:980px;
+  margin:0 auto;
+  padding:28px 24px 36px;
+  border-top:1px solid var(--line);
+  color:var(--text-secondary);
+  font-size:11px;
+  line-height:1.4545454545;
+  letter-spacing:-.01em;
+}
+.footnotes p{margin:0 0 6px}
+.footnotes a{color:var(--text-secondary);text-decoration:underline}
+.footnote-list{
+  margin:0;
+  padding:0 0 0 1.2em;
+}
+.footnote-list li{margin:0 0 5px}
+
+.site-footer{
+  background:var(--bg-alt);
+  padding:36px 0 44px;
+  color:var(--text-secondary);
+  font-size:12px;
+  line-height:1.3333733333;
+}
+.site-footer a{color:var(--text-secondary);text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+.footer-shop{
+  margin:0 0 18px;
+  padding:0 0 18px;
+  border-bottom:1px solid var(--line);
+}
+.footer-legal{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 10px;
+}
+.footer-legal a{border-right:1px solid var(--line);padding-right:10px}
+.footer-legal a:last-child{border-right:0}
+.footer-copy{margin:8px 0 0}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media only screen and (max-width:1068px){
+  .globalnav-content{padding:0 16px}
+  .viewport-content,.chapternav-wrap{padding:0 20px}
+  .page-header-title{font-size:64px;line-height:1.0625;letter-spacing:-.009em}
+  .product-list{justify-content:flex-start}
+  .tile{aspect-ratio:934 / 628}
+  .caption-container{padding:20px 40px}
+  .caption-headline{font-size:40px;line-height:1.1;letter-spacing:0}
+  .caption-body{font-size:21px;line-height:1.1904761905;margin-top:4px}
+  .caption-ctas{margin-top:12px;gap:14px}
+  .caption-ctas a{font-size:15px;line-height:18px}
+  .button-elevated{padding:10px 20px}
+  .product-grid,.benefit-grid,.partner-grid{grid-template-columns:repeat(2,1fr)}
+  .section{padding:64px 0}
+  .section-head h2,.section-title{font-size:40px;line-height:1.1}
+  .upgrade-copy{padding:48px;min-height:360px}
+  .upgrade-card{min-height:360px}
+  .upgrade-copy h2{font-size:40px}
+}
+
+@media only screen and (max-width:734px){
+  .globalnav-content{padding:0 20px}
+  .globalnav-item-secondary{display:none}
+  .section-hero{padding-top:40px}
+  .page-header-title{font-size:48px;line-height:1.0834933333;letter-spacing:-.003em}
+  .ribbon{padding:12px 20px;font-size:12px;line-height:1.3333733333}
+  .chapternav{margin-top:16px}
+  .product-list{justify-content:flex-start;padding:12px 0}
+  .gallery{padding-bottom:48px}
+  .tile{aspect-ratio:5 / 6;border-radius:20px}
+  .caption-headline{font-size:36px;line-height:1.1111111111}
+  .tile-set{padding:0 16px;gap:16px}
+  .caption-container{padding:30px 24px}
+  .caption-headline{font-size:40px;line-height:1.1;letter-spacing:0}
+  .caption-body{font-size:19px;line-height:1.2105263158;letter-spacing:.012em}
+  .caption-ctas{margin-top:16px;gap:12px}
+  .caption-ctas a{font-size:14px;line-height:18px}
+  .section{padding:48px 0}
+  .section-head{display:block;margin-bottom:26px}
+  .section-head h2,.section-title{font-size:32px;line-height:1.125;letter-spacing:.004em}
+  .section-lead{font-size:17px;line-height:1.47059}
+  .section-head-link{margin-top:10px;font-size:14px}
+  .product-grid,.benefit-grid,.feature-grid,.essential-grid,.partner-grid{grid-template-columns:1fr}
+  .product-card{padding:24px 20px}
+  .product-card-media{height:260px;margin:12px 0 18px}
+  .product-card-desc{min-height:0}
+  .feature-body,.essential-body,.benefit-body{padding:22px 22px 24px}
+  .feature-body h3,.essential-body h3{font-size:24px}
+  .upgrade-card{aspect-ratio:1 / 1;max-height:540px;min-height:0;border-radius:20px}
+  .upgrade-card > picture{position:absolute;inset:20px 0 0 0}
+  .upgrade-card picture img{height:100%;object-fit:cover;object-position:center}
+  .upgrade-copy{max-width:none;min-height:0;padding:18px 24px;justify-content:flex-start;background:transparent}
+  .upgrade-copy h2{font-size:30px;line-height:1.1333333333;letter-spacing:.004em}
+  .upgrade-copy p{font-size:19px;line-height:1.2105263158}
+  .upgrade-copy .link-cta{margin-top:8px}
+  .footnotes{padding:24px 20px 30px;font-size:12px;line-height:1.5}
+  .site-footer{padding:28px 0 36px}
+  .footer-legal{display:block}
+  .footer-legal span{display:block;margin-bottom:8px}
+  .footer-legal a{display:inline-block;margin:0 12px 4px 0;padding-right:0;border-right:0}
+}
+/* 图片加载失败兜底 */
+.product-card-media,
+.benefit-media,
+.feature-media,
+.partner-card,
+.essential-card,
+.tile-media,
+.upgrade-card > picture,
+img{
+  background:#f5f5f7;
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= 全局导航 ======================= -->
+<nav class="globalnav" aria-label="全部网页">
+  <div class="globalnav-content">
+    <ul class="globalnav-list">
+      <li><a href="#" class="globalnav-link" aria-label="Apple">
+        <svg height="44" viewBox="0 0 14 44" width="14" aria-hidden="true"><path d="m13.0729 17.6825a3.61 3.61 0 0 0 -1.7248 3.0365 3.5132 3.5132 0 0 0 2.1379 3.2223 8.394 8.394 0 0 1 -1.0948 2.2618c-.6816.9812-1.3943 1.9623-2.4787 1.9623s-1.3633-.63-2.613-.63c-1.2187 0-1.6525.6507-2.644.6507s-1.6834-.9089-2.4787-2.0243a9.7842 9.7842 0 0 1 -1.6628-5.2776c0-3.0984 2.014-4.7405 3.9969-4.7405 1.0535 0 1.9314.6919 2.5924.6919.63 0 1.6112-.7333 2.8092-.7333a3.7579 3.7579 0 0 1 3.1604 1.5802zm-3.7284-2.8918a3.5615 3.5615 0 0 0 .8469-2.22 1.5353 1.5353 0 0 0 -.031-.32 3.5686 3.5686 0 0 0 -2.3445 1.2084 3.4629 3.4629 0 0 0 -.8779 2.1585 1.419 1.419 0 0 0 .031.2892 1.19 1.19 0 0 0 .2169.0207 3.0935 3.0935 0 0 0 2.1586-1.1368z"/></svg>
+      </a></li>
+      <li class="globalnav-item-secondary"><a href="#" class="globalnav-link">商店</a></li>
+      <li class="globalnav-item-secondary"><a href="#" class="globalnav-link">Mac</a></li>
+      <li class="globalnav-item-secondary"><a href="#" class="globalnav-link">iPad</a></li>
+      <li class="globalnav-item-secondary"><a href="#" class="globalnav-link">iPhone</a></li>
+      <li class="globalnav-item-secondary"><a href="#" class="globalnav-link">Watch</a></li>
+      <li class="globalnav-item-secondary"><a href="#" class="globalnav-link">Vision</a></li>
+      <li class="globalnav-item-secondary"><a href="#" class="globalnav-link">AirPods</a></li>
+      <li class="globalnav-item-secondary"><a href="#" class="globalnav-link">家居</a></li>
+      <li class="globalnav-item-secondary"><a href="#" class="globalnav-link">娱乐</a></li>
+      <li class="globalnav-item-secondary"><a href="#" class="globalnav-link">配件</a></li>
+      <li class="globalnav-item-secondary"><a href="#" class="globalnav-link">技术支持</a></li>
+      <li><a href="#" class="globalnav-link" aria-label="搜索 apple.com.cn">
+        <svg width="15" height="44" viewBox="0 0 15 44" aria-hidden="true"><path d="M14.298,27.202l-3.87-3.87c0.701-0.929,1.122-2.081,1.122-3.332c0-3.06-2.489-5.55-5.55-5.55c-3.06,0-5.55,2.49-5.55,5.55 c0,3.061,2.49,5.55,5.55,5.55c1.251,0,2.403-0.421,3.332-1.122l3.87,3.87c0.151,0.151,0.35,0.228,0.548,0.228 s0.396-0.076,0.548-0.228C14.601,27.995,14.601,27.505,14.298,27.202z M1.55,20c0-2.454,1.997-4.45,4.45-4.45 c2.454,0,4.45,1.997,4.45,4.45S8.454,24.45,6,24.45C3.546,24.45,1.55,22.454,1.55,20z"/></svg>
+      </a></li>
+      <li><a href="#" class="globalnav-link" aria-label="购物袋">
+        <svg height="44" viewBox="0 0 14 44" width="14" aria-hidden="true"><path d="m11.3535 16.0283h-1.0205a3.4229 3.4229 0 0 0 -3.333-2.9648 3.4229 3.4229 0 0 0 -3.333 2.9648h-1.02a2.1184 2.1184 0 0 0 -2.117 2.1162v7.7155a2.1186 2.1186 0 0 0 2.1162 2.1167h8.707a2.1186 2.1186 0 0 0 2.1168-2.1167v-7.7155a2.1184 2.1184 0 0 0 -2.1165-2.1162zm-4.3535-1.8652a2.3169 2.3169 0 0 1 2.2222 1.8652h-4.4444a2.3169 2.3169 0 0 1 2.2222-1.8652zm5.37 11.6969a1.0182 1.0182 0 0 1 -1.0166 1.0171h-8.7069a1.0182 1.0182 0 0 1 -1.0165-1.0171v-7.7155a1.0178 1.0178 0 0 1 1.0166-1.0166h8.707a1.0178 1.0178 0 0 1 1.0164 1.0166z"/></svg>
+      </a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ======================= 促销条 ======================= -->
+  <div class="ribbon">
+    <p>用 iPhone&nbsp;13 或后续机型来换购 iPhone&nbsp;Duo 或 iPhone&nbsp;18&nbsp;Pro，预计可享折抵优惠<sup><a href="#footnotes">*</a></sup>。<a class="ribbon-link" href="#select">选购 iPhone</a></p>
+  </div>
+
+  <!-- ======================= 页头 ======================= -->
+  <section class="section-hero">
+    <header class="page-header viewport-content">
+      <h1 class="page-header-title">iPhone</h1>
+    </header>
+  </section>
+
+  <!-- ======================= 机型导航 ======================= -->
+  <nav class="chapternav" aria-label="iPhone 系列产品">
+    <div class="chapternav-wrap">
+      <div class="product-list-wrap">
+        <ul class="product-list" role="list">
+
+          <li class="product-wrap"><a href="#select" class="product-link">
+            <picture class="product-image">
+              <img src="https://www.apple.com/v/iphone-duo/f/images/site/localnav/iphone_duo__btr0pf6i74r6_large.png" alt="" loading="lazy">
+            </picture>
+            <p class="chapternav-label">iPhone&nbsp;Duo<span class="badge-new">新款</span></p>
+          </a></li>
+
+          <li class="product-wrap"><a href="#select" class="product-link">
+            <picture class="product-image">
+              <img src="https://www.apple.com/v/iphone-duo/f/images/site/localnav/iphone_18_pro__bmrykxup0dqu_large.png" alt="" loading="lazy">
+            </picture>
+            <p class="chapternav-label">iPhone&nbsp;18&nbsp;Pro<span class="badge-new">新款</span></p>
+          </a></li>
+
+          <li class="product-wrap"><a href="#select" class="product-link">
+            <picture class="product-image">
+              <img src="https://www.apple.com/v/iphone-duo/f/images/site/localnav/iphone_air__csf2bk62w38m_large.png" alt="" loading="lazy">
+            </picture>
+            <p class="chapternav-label">iPhone&nbsp;Air</p>
+          </a></li>
+
+          <li class="product-wrap"><a href="#select" class="product-link">
+            <picture class="product-image">
+              <img src="https://www.apple.com/v/iphone-duo/f/images/site/localnav/iphone_17__edgsqlo6f5ua_large.png" alt="" loading="lazy">
+            </picture>
+            <p class="chapternav-label">iPhone&nbsp;17</p>
+          </a></li>
+
+          <li class="product-wrap"><a href="#select" class="product-link">
+            <picture class="product-image">
+              <img src="https://www.apple.com/v/iphone-duo/f/images/site/localnav/iphone_17e__nssd2fz6phm6_large.png" alt="" loading="lazy">
+            </picture>
+            <p class="chapternav-label">iPhone&nbsp;17e</p>
+          </a></li>
+
+          <li class="product-wrap"><a href="#select" class="product-link">
+            <picture class="product-image">
+              <img src="https://www.apple.com/v/iphone-duo/f/images/site/localnav/iphone_16__cmyr42hbmk2u_large.png" alt="" loading="lazy">
+            </picture>
+            <p class="chapternav-label">iPhone&nbsp;16</p>
+          </a></li>
+
+          <li class="product-wrap"><a href="#select" class="product-link">
+            <picture class="product-image">
+              <img src="https://www.apple.com/v/iphone/home/cl/images/overview/select/iphone_17__cuyljf3ic8k2_large.jpg" alt="" loading="lazy">
+            </picture>
+            <p class="chapternav-label">机型比较</p>
+          </a></li>
+
+          <li class="product-wrap"><a href="#accessories" class="product-link">
+            <picture class="product-image">
+              <img src="https://www.apple.com/mideast/iphone-duo/a/t3/images/overview/accessories_large.png" alt="" loading="lazy">
+            </picture>
+            <p class="chapternav-label">配件</p>
+          </a></li>
+
+          <li class="product-wrap"><a href="#select" class="product-link">
+            <picture class="product-image">
+              <img src="https://www.apple.com/v/iphone-17/i/images/site/localnav/shop__cb9bgej62nf6_large.png" alt="" loading="lazy">
+            </picture>
+            <p class="chapternav-label">选购 iPhone</p>
+          </a></li>
+
+          <li class="product-wrap"><a href="#" class="product-link">
+            <picture class="product-image">
+              <img src="https://www.apple.com/v/iphone-air/k/images/overview/shared_features/siri-ai-gallery/app_actions__eiqjfwofc9aq_large.jpg" alt="" loading="lazy">
+            </picture>
+            <p class="chapternav-label">OS&nbsp;27</p>
+          </a></li>
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================= 主视觉卡片 =======================
+       修复点：第一张 hero 图换成宽幅 FaceTime 场景图，
+       与 1260/680 容器比例匹配，不再被裁成一条。 -->
+  <section class="gallery" aria-label="主打机型">
+    <ul class="tile-set">
+
+      <li class="tile">
+        <picture class="tile-media">
+          <source media="(max-width:734px)" srcset="https://www.apple.com/v/iphone-duo/f/images/overview/product-stories/versatility/facetime__es5go1wsw7ee_large.jpg">
+          <source media="(max-width:1068px)" srcset="https://www.apple.com/v/iphone-duo/f/images/overview/product-stories/versatility/facetime__es5go1wsw7ee_large.jpg">
+          <img src="https://www.apple.com/v/iphone-duo/f/images/overview/product-stories/versatility/facetime__es5go1wsw7ee_large.jpg"
+               alt="iPhone Duo 横屏展开，屏幕上正在进行 FaceTime 视频通话。" loading="eager">
+        </picture>
+        <div class="caption-container">
+          <div class="caption-inner">
+            <h2 class="caption-headline">iPhone&nbsp;Duo</h2>
+            <p class="caption-body">Hello，hello。</p>
+            <div class="caption-ctas">
+              <a href="#select" class="button-elevated">进一步了解</a>
+              <a href="#select" class="icon-wrapper"><span>预购</span><span class="icon-after" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="tile tile--dark">
+        <picture class="tile-media">
+          <source media="(max-width:734px)" srcset="https://www.apple.com/v/iphone-18-pro/e/images/overview/upgrader/main_camera__dcm72wfqflm6_large.jpg">
+          <source media="(max-width:1068px)" srcset="https://www.apple.com/v/iphone-18-pro/e/images/overview/upgrader/main_camera__dcm72wfqflm6_large.jpg">
+          <img src="https://www.apple.com/v/iphone-18-pro/e/images/overview/upgrader/main_camera__dcm72wfqflm6_large.jpg"
+               alt="勃艮第酒红色 iPhone 18 Pro，背面外观展示 Pro 级摄像头系统。" loading="eager">
+        </picture>
+        <div class="caption-container">
+          <div class="caption-inner">
+            <h2 class="caption-headline">iPhone&nbsp;18&nbsp;Pro</h2>
+            <p class="caption-body">Pro 再超前</p>
+            <div class="caption-ctas">
+              <a href="#select" class="button-elevated">进一步了解</a>
+              <a href="#select" class="icon-wrapper"><span>购买</span><span class="icon-after" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- ======================= 全系产品 ======================= -->
+  <section class="section section--alt" id="select">
+    <div class="viewport-content">
+      <header class="section-head">
+        <h2>全系产品细细看</h2>
+        <a class="section-head-link" href="#">比较所有机型</a>
+      </header>
+
+      <ul class="product-grid">
+
+        <li class="product-card">
+          <span class="product-card-badge">新款</span>
+          <h3>iPhone&nbsp;Duo</h3>
+          <div class="product-card-media">
+            <img src="https://www.apple.com/v/iphone/home/cl/images/overview/select/iphone_duo__l92ve9hb9yqu_large.jpg" alt="展开和闭合的星光白色 iPhone Duo" loading="lazy">
+          </div>
+          <p class="product-card-desc">显示屏尺寸最大的 iPhone，可折叠、灵活摆、超坚固。</p>
+          <div class="product-card-actions">
+            <a href="#" class="btn-pill">进一步了解</a>
+            <a href="#" class="btn-ghost">预购</a>
+          </div>
+        </li>
+
+        <li class="product-card">
+          <span class="product-card-badge">新款</span>
+          <h3>iPhone&nbsp;18&nbsp;Pro</h3>
+          <div class="product-card-media">
+            <img src="https://www.apple.com/v/iphone/home/cl/images/overview/select/iphone_18_pro__feg8kpsix2ie_large.jpg" alt="勃艮第酒红色 iPhone 18 Pro 的正面与背面" loading="lazy">
+          </div>
+          <p class="product-card-desc">iPhone 实力巅峰，性能与摄像头表现满级，电池续航大进化。</p>
+          <div class="product-card-actions">
+            <a href="#" class="btn-pill">进一步了解</a>
+            <a href="#" class="btn-ghost">购买</a>
+          </div>
+        </li>
+
+        <li class="product-card">
+          <span class="product-card-badge"></span>
+          <h3>iPhone&nbsp;Air</h3>
+          <div class="product-card-media">
+            <img src="https://www.apple.com/v/iphone-air/k/images/overview/shared_features/ios-apple-intelligence-gallery/clean_up__eknshol66com_large.jpg" alt="天蓝色 iPhone Air 的正面与背面" loading="lazy">
+          </div>
+          <p class="product-card-desc">超轻超薄，Pro 级性能表现。</p>
+          <div class="product-card-actions">
+            <a href="#" class="btn-pill">进一步了解</a>
+            <a href="#" class="btn-ghost">购买</a>
+          </div>
+        </li>
+
+        <li class="product-card">
+          <span class="product-card-badge"></span>
+          <h3>iPhone&nbsp;17</h3>
+          <div class="product-card-media">
+            <img src="https://www.apple.com/v/iphone/home/cl/images/overview/select/iphone_17__cuyljf3ic8k2_large.jpg" alt="薰衣草紫色 iPhone 17 的正面与背面" loading="lazy">
+          </div>
+          <p class="product-card-desc">好本领，好耐用，好感度拉满。</p>
+          <div class="product-card-actions">
+            <a href="#" class="btn-pill">进一步了解</a>
+            <a href="#" class="btn-ghost">购买</a>
+          </div>
+        </li>
+
+        <li class="product-card">
+          <span class="product-card-badge"></span>
+          <h3>iPhone&nbsp;17e</h3>
+          <div class="product-card-media">
+            <img src="https://www.apple.com/v/iphone-17e/e/images/overview/contrast/iphone_17__c2277v652ssy_large.jpg" alt="iPhone 17e 产品图" loading="lazy">
+          </div>
+          <p class="product-card-desc">本领叠满，超值加持。</p>
+          <div class="product-card-actions">
+            <a href="#" class="btn-pill">进一步了解</a>
+            <a href="#" class="btn-ghost">购买</a>
+          </div>
+        </li>
+
+        <li class="product-card">
+          <span class="product-card-badge"></span>
+          <h3>iPhone&nbsp;16</h3>
+          <div class="product-card-media">
+            <img src="https://www.apple.com/v/iphone-duo/f/images/site/localnav/iphone_16__cmyr42hbmk2u_large.png" alt="iPhone 16 产品图" loading="lazy">
+          </div>
+          <p class="product-card-desc">表现惊人，设计经用。</p>
+          <div class="product-card-actions">
+            <a href="#" class="btn-pill">进一步了解</a>
+            <a href="#" class="btn-ghost">购买</a>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= 购买好处 ======================= -->
+  <section class="section">
+    <div class="viewport-content">
+      <header class="section-head">
+        <h2>在 Apple 购买 iPhone 好处多多</h2>
+        <a class="section-head-link" href="#select">选购 iPhone</a>
+      </header>
+
+      <ul class="benefit-grid">
+
+        <li class="benefit-card">
+          <div class="benefit-media">
+            <img src="https://www.apple.com/v/iphone/home/cl/images/overview/select/iphone_duo__l92ve9hb9yqu_large.jpg" alt="以旧换新" loading="lazy">
+          </div>
+          <div class="benefit-body">
+            <h3>Apple Trade In 换购计划</h3>
+            <p>换购新 iPhone，还能省一笔。用符合条件的设备换购，可享折抵优惠<sup><a href="#footnotes">*</a></sup>。</p>
+            <a class="benefit-link" href="#">进一步了解</a>
+          </div>
+        </li>
+
+        <li class="benefit-card">
+          <div class="benefit-media">
+            <img src="https://www.apple.com/v/iphone-18-pro/e/images/overview/upgrader/front_camera__c533i0c3mh4y_large.jpg" alt="灵活的付款方案" loading="lazy">
+          </div>
+          <div class="benefit-body">
+            <h3>灵活的付款方案</h3>
+            <p>多种免息分期可选。购买 Apple 产品最长可享 24 个月免息分期<sup><a href="#footnotes">2</a></sup>。</p>
+            <a class="benefit-link" href="#">进一步了解</a>
+          </div>
+        </li>
+
+        <li class="benefit-card">
+          <div class="benefit-media">
+            <img src="https://www.apple.com/v/iphone/home/cl/images/overview/select/iphone_18_pro__feg8kpsix2ie_large.jpg" alt="iPhone 年年焕新计划" loading="lazy">
+          </div>
+          <div class="benefit-body">
+            <h3>iPhone 年年焕新计划</h3>
+            <p>新机年年换，超值更随心。加购 AppleCare+ 并符合条件，即可年年升级<sup><a href="#footnotes">3</a></sup>。</p>
+            <a class="benefit-link" href="#">进一步了解</a>
+          </div>
+        </li>
+
+        <li class="benefit-card">
+          <div class="benefit-media">
+            <img src="https://www.apple.com/v/iphone-air/k/images/overview/shared_features/siri-ai-gallery/app_actions__eiqjfwofc9aq_large.jpg" alt="个人设置辅导" loading="lazy">
+          </div>
+          <div class="benefit-body">
+            <h3>个人设置辅导</h3>
+            <p>参加在线课程，让 Specialist 专家带你设置手里的 iPhone，探索各种新功能。</p>
+            <a class="benefit-link" href="#">进一步了解</a>
+          </div>
+        </li>
+
+        <li class="benefit-card">
+          <div class="benefit-media">
+            <img src="https://www.apple.com/v/iphone-duo/f/images/overview/product-viewer/closed__3le61imm1w2e_large.jpg" alt="送货和取货" loading="lazy">
+          </div>
+          <div class="benefit-body">
+            <h3>送货和取货</h3>
+            <p>所有订单均可享免费送货。部分订单可选择免费的三小时快送<sup><a href="#footnotes">§</a></sup>，或到店取货。</p>
+            <a class="benefit-link" href="#">进一步了解</a>
+          </div>
+        </li>
+
+        <li class="benefit-card">
+          <div class="benefit-media">
+            <img src="https://www.apple.com/v/iphone-17/i/images/site/localnav/shop__cb9bgej62nf6_large.png" alt="Apple Store App" loading="lazy">
+          </div>
+          <div class="benefit-body">
+            <h3>Apple Store App</h3>
+            <p>个性化推荐、机型比较、订单跟踪，尽在 Apple Store app。</p>
+            <a class="benefit-link" href="#">下载 app</a>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= 升级到 iPhone ======================= -->
+  <section class="section section--alt">
+    <div class="viewport-content">
+      <div class="upgrade-card">
+        <picture>
+          <source media="(max-width:734px)" srcset="https://www.apple.com/v/iphone-18-pro/e/images/overview/highlights/colors_startframe__dswlwmy4piuu_large.jpg">
+          <img src="https://www.apple.com/v/iphone-18-pro/e/images/overview/highlights/colors_startframe__dswlwmy4piuu_large.jpg" alt="一只手拿着勃艮第酒红色 iPhone 18 Pro，展示锁定屏幕" loading="lazy">
+        </picture>
+        <div class="upgrade-copy">
+          <h2>升级到 iPhone</h2>
+          <p>看看换过来有多轻松</p>
+          <a class="link-cta" href="#">进一步了解</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 了解 iPhone ======================= -->
+  <section class="section">
+    <div class="viewport-content">
+      <header class="section-head">
+        <div>
+          <h2>来了解一下 iPhone</h2>
+          <p class="section-lead">从设计到隐私，每一项都为你用心。</p>
+        </div>
+      </header>
+
+      <ul class="feature-grid">
+
+        <li class="feature-card">
+          <div class="feature-media">
+            <img src="https://www.apple.com/v/iphone-duo/f/images/overview/product-viewer/closed__3le61imm1w2e_large.jpg" alt="iPhone Duo 折叠状态，展示机身设计" loading="lazy">
+          </div>
+          <div class="feature-body">
+            <p class="feature-eyebrow">设计</p>
+            <h3>精美、耐用，天生独到。</h3>
+            <p>首款配备双屏系统的可折叠 iPhone，还有铝金属一体成型机身的 iPhone 18 Pro。硬件与软件协同设计，带来流畅契合的体验。</p>
+            <a class="feature-link" href="#">进一步了解</a>
+          </div>
+        </li>
+
+        <li class="feature-card">
+          <div class="feature-media">
+            <img src="https://www.apple.com/v/iphone-duo/f/images/overview/camera/kid_cue_endframe__e6wxf50f0lg2_large.jpg" alt="iPhone Duo 横屏展示拍摄的照片" loading="lazy">
+          </div>
+          <div class="feature-body">
+            <p class="feature-eyebrow">超先进拍摄系统</p>
+            <h3>拍照、拍视频，出手成片。</h3>
+            <p>先进的摄像头自动捕捉丰富细节与绚丽色彩。iPhone Duo 的智能拍摄，还能在人物摆好姿势时自动按下快门。</p>
+            <a class="feature-link" href="#">进一步了解</a>
+          </div>
+        </li>
+
+        <li class="feature-card">
+          <div class="feature-media">
+            <img src="https://www.apple.com/v/iphone-18-pro/e/images/overview/highlights/chip_endframe__lhkymtfv1uie_large.jpg" alt="iPhone 18 Pro 横屏运行库乐队 app" loading="lazy">
+          </div>
+          <div class="feature-body">
+            <p class="feature-eyebrow">芯片和电池续航</p>
+            <h3>一直飙一直快。</h3>
+            <p>A20 Pro 采用蒸发冷却技术，是 iPhone 迄今性能最强、能效最高的芯片。电池续航也突飞猛进，尽情用上一整天。</p>
+            <a class="feature-link" href="#">进一步了解</a>
+          </div>
+        </li>
+
+        <li class="feature-card">
+          <div class="feature-media">
+            <img src="https://www.apple.com/v/iphone-air/k/images/overview/environment/icon_package__exve377yzu2q_large.png" alt="天蓝色 iPhone Air 与再生材料图形" loading="lazy">
+          </div>
+          <div class="feature-body">
+            <p class="feature-eyebrow">环保</p>
+            <h3>设计，为地球设想。</h3>
+            <p>所有电池均采用 100% 再生钴制造，包装采用 100% 纤维纸质材料。我们的目标，是到 2030 年实现碳中和。</p>
+            <a class="feature-link" href="#">进一步了解</a>
+          </div>
+        </li>
+
+        <li class="feature-card">
+          <div class="feature-media">
+            <img src="https://www.apple.com/v/iphone-18-pro/e/images/overview/values/icon_accessibility__ciyyk203pxsi_large.png" alt="iPhone 18 Pro 屏幕显示密码 app" loading="lazy">
+          </div>
+          <div class="feature-body">
+            <p class="feature-eyebrow">隐私</p>
+            <h3>数据怎么安置，全听你的。</h3>
+            <p>密码 app 安全存储账户密码与通行密钥；Safari 无痕浏览阻止追踪器；iMessage 信息端到端加密。</p>
+            <a class="feature-link" href="#">进一步了解</a>
+          </div>
+        </li>
+
+        <li class="feature-card">
+          <div class="feature-media">
+            <img src="https://www.apple.com/v/iphone-duo/f/images/overview/camera/photonic__dghocclrer2a_large.jpg" alt="iPhone 屏幕展示车祸检测功能" loading="lazy">
+          </div>
+          <div class="feature-body">
+            <p class="feature-eyebrow">安心无忧</p>
+            <h3>实用安全功能，有备无患。</h3>
+            <p>车祸检测可主动为你拨打求救电话，SOS 紧急联络会共享你的位置。查找和平安确认，让亲友更放心。</p>
+            <a class="feature-link" href="#">进一步了解</a>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= 配件 ======================= -->
+  <section class="section section--alt" id="accessories">
+    <div class="viewport-content">
+      <header class="section-head">
+        <h2>iPhone 左膀右臂</h2>
+        <a class="section-head-link" href="#">各款 iPhone 配件</a>
+      </header>
+
+      <ul class="essential-grid">
+        <li class="essential-card">
+          <img src="https://www.apple.com/mideast/iphone-duo/a/t3/images/overview/accessories_large.png" alt="多部 iPhone 与 MagSafe 配件" loading="lazy">
+          <div class="essential-body">
+            <h3>iPhone 配件</h3>
+            <p>从 MagSafe 保护壳、带支架的 iPhone Duo 双面夹到 MagSafe 充电器，保护手机，也展现风格。</p>
+            <a class="feature-link" href="#">选购 iPhone 配件</a>
+          </div>
+        </li>
+        <li class="essential-card">
+          <img src="https://www.apple.com/v/iphone-duo/f/images/overview/product-viewer/closed__3le61imm1w2e_large.jpg" alt="AirTag" loading="lazy">
+          <div class="essential-body">
+            <h3>AirTag</h3>
+            <p>扬声器音量提升 50%，“精确查找”范围扩大至最高 1.5 倍，找起重要物品来更轻松。</p>
+            <a class="feature-link" href="#">购买</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= 亲密好拍档 ======================= -->
+  <section class="section">
+    <div class="viewport-content">
+      <header class="section-head">
+        <div>
+          <h2>亲密好拍档</h2>
+          <p class="section-lead">iPhone 和这些设备，默契得刚刚好。</p>
+        </div>
+      </header>
+
+      <ul class="partner-grid">
+        <li class="partner-card">
+          <img src="https://www.apple.com/v/iphone-duo/f/images/overview/product-stories/versatility/facetime__es5go1wsw7ee_large.jpg" alt="iPhone 与 MacBook 并排放置" loading="lazy">
+          <div class="partner-body">
+            <h3>iPhone 与 Mac</h3>
+            <p>用 iPhone 镜像在 Mac 上操控手机，连续互通接电话、回信息，复制粘贴也在设备间无缝衔接。</p>
+          </div>
+        </li>
+        <li class="partner-card partner-card--watch">
+          <img src="https://www.apple.com/v/iphone-duo/f/images/overview/contrast/apple_intelligence__bkgdcn4e0kj6_large.png" alt="iPhone 18 Pro 与 Apple Watch Ultra 3" loading="lazy">
+          <div class="partner-body">
+            <h3>iPhone 与 Apple Watch</h3>
+            <p>找不到 iPhone？Apple Watch 能指出它的大致方位和距离，还能遥控相机自拍合影。</p>
+          </div>
+        </li>
+        <li class="partner-card partner-card--airpods">
+          <img src="https://www.apple.com/v/iphone-air/k/images/overview/shared_features/ios-apple-intelligence-gallery/clean_up__eknshol66com_large.jpg" alt="iPhone 18 Pro 与 AirPods Pro 3" loading="lazy">
+          <div class="partner-body">
+            <h3>iPhone 与 AirPods</h3>
+            <p>轻点一下即可完成 AirPods 设置。自适应音频自动调节噪声控制，各种环境下都听得舒心。</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================= 法律说明 ======================= -->
+<section class="footnotes" id="footnotes" aria-label="脚注">
+  <p>* 折抵换购服务由 Apple 的折抵服务合作伙伴提供。折抵金额报价仅为预估价，实际折抵金额取决于设备状况、配置、推出年份及发售国家或地区。年满 18 周岁及以上者才可参与本计划。</p>
+  <p>1 显示屏尺寸为对角线长度。iPhone Duo 的实际可视区域小于此值。</p>
+  <p>2 免息分期最长 24 个月，须经银行、花呗或微信分付批准，具体期数与最低限额以结账页面为准。</p>
+  <p>3 iPhone 年年焕新计划仅适用于符合 Apple 指定条件的 iPhone，须加购 AppleCare+ 服务计划并遵守完整条款。</p>
+  <p>§ 三小时为根据过往物流数据推算的预估时间，特殊情况下可能会延迟，仅适用于部分商品和寄送地址。</p>
+  <p>部分功能、应用和服务可能仅适用于部分地区或语言，并需要特定硬件与软件。功能可能会有所变化。</p>
+  <p>本页面为静态设计复刻示例，仅用于学习与展示；文字与图片版权归 Apple Inc. 所有。</p>
+</section>
+
+<!-- ======================= 页脚 ======================= -->
+<footer class="site-footer">
+  <div class="viewport-content">
+    <p class="footer-shop">更多选购方式：<a href="#">查找你附近的 Apple Store 零售店</a>及<a href="#">更多门店</a>，或者致电 <a href="tel:400-666-8800">400-666-8800</a>。</p>
+    <div class="footer-legal">
+      <span>Copyright © 2026 Apple Inc. 保留所有权利。</span>
+      <a href="#">隐私政策</a>
+      <a href="#">使用条款</a>
+      <a href="#">销售政策</a>
+      <a href="#">法律信息</a>
+      <a href="#">网站地图</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('img').forEach(function(img){
+  img.addEventListener('error', function(){
+    img.style.visibility='hidden';
+    var p = img.parentElement;
+    if(p){
+      p.style.background='#e8e8ed';
+      p.style.minHeight='180px';
+      p.style.borderRadius='12px';
+      p.style.display='flex';
+      p.style.alignItems='center';
+      p.style.justifyContent='center';
+    }
+  });
+});
+<script>
+document.querySelectorAll('img').forEach(function(img){
+  img.addEventListener('error', function(){
+    img.style.visibility='hidden';
+    var p = img.parentElement;
+    if(p){
+      p.style.background='#e8e8ed';
+      p.style.minHeight='180px';
+      p.style.borderRadius='12px';
+      p.style.display='flex';
+      p.style.alignItems='center';
+      p.style.justifyContent='center';
+    }
+  });
+});
+<script>
+document.querySelectorAll('img').forEach(function(img){
+  img.addEventListener('error', function(){
+    img.style.visibility='hidden';
+    var p = img.parentElement;
+    if(p){
+      p.style.background='#e8e8ed';
+      p.style.minHeight='180px';
+      p.style.borderRadius='12px';
+      p.style.display='flex';
+      p.style.alignItems='center';
+      p.style.justifyContent='center';
+    }
+  });
+});
+<script>
+document.querySelectorAll('img').forEach(function(img){
+  img.addEventListener('error', function(){
+    img.style.visibility='hidden';
+    var p = img.parentElement;
+    if(p){
+      p.style.background='#e8e8ed';
+      p.style.minHeight='180px';
+      p.style.borderRadius='12px';
+      p.style.display='flex';
+      p.style.alignItems='center';
+      p.style.justifyContent='center';
+    }
+  });
+});
+<script>
+document.querySelectorAll('img').forEach(function(img){
+  img.addEventListener('error', function(){
+    img.style.visibility='hidden';
+    var p = img.parentElement;
+    if(p){
+      p.style.background='#e8e8ed';
+      p.style.minHeight='180px';
+      p.style.borderRadius='12px';
+      p.style.display='flex';
+      p.style.alignItems='center';
+      p.style.justifyContent='center';
+    }
+  });
+});
+<script>
+document.querySelectorAll('img').forEach(function(img){
+  img.addEventListener('error', function(){
+    img.style.visibility='hidden';
+    var p = img.parentElement;
+    if(p){
+      p.style.background='#e8e8ed';
+      p.style.minHeight='180px';
+      p.style.borderRadius='12px';
+      p.style.display='flex';
+      p.style.alignItems='center';
+      p.style.justifyContent='center';
+    }
+  });
+});
+</script>
+document.querySelectorAll('img').forEach(function(img){
+  img.addEventListener('error', function(){
+    img.style.visibility='hidden';
+    var p = img.parentElement;
+    if(p){
+      p.style.background='#e8e8ed';
+      p.style.minHeight='180px';
+      p.style.borderRadius='12px';
+      p.style.display='flex';
+      p.style.alignItems='center';
+      p.style.justifyContent='center';
+    }
+  });
+});
+</script>
+</body>
+</html>
