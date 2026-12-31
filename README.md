@@ -1,10 +1,10 @@
-https://apple-7re.pages.dev/
+https://wangrj1218.github.io/ ｜ https://gitee.com/wangruijia7/2025-front-final-project
 网页部署
 
 # iPhone 页面静态复刻 · 完整版 README
 
-> 单文件（`index.html`）纯 HTML + CSS 复刻 apple.com.cn/iphone 的静态页面。  
-> 无 JavaScript、无后端、无构建工具，双击 `index.html` 即可在浏览器打开。
+> `index.html`（结构）+ `css/style.css`（样式）+ `js/main.js`（脚本）分离组织，复刻 apple.com.cn/iphone 的静态页面。  
+> 无后端、无构建工具，双击 `index.html` 即可在浏览器打开。
 
 ---
 
@@ -39,9 +39,9 @@ https://apple-7re.pages.dev/
 
 | 项目 | 说明 |
 | --- | --- |
-| 文件 | `index.html`、`README.md` |
-| 技术 | 纯 HTML5 + CSS3 |
-| 脚本 | 无 JavaScript |
+| 文件 | `index.html`、`css/style.css`、`js/main.js`、`README.md` |
+| 技术 | HTML5 + CSS3 + 原生 JavaScript |
+| 脚本 | 仅一段图片加载失败兜底逻辑 |
 | 框架 | 无 React / Vue / 构建工具 |
 | 图片 | 全部引用 Apple 官方 CDN（`www.apple.com.cn`） |
 | 字体 | 系统字体栈，不下载 webfont |
@@ -57,5 +57,13 @@ https://apple-7re.pages.dev/
 
 ```text
 项目根目录/
-├── index.html      # 页面结构 + 内联 CSS
+├── index.html      # 页面结构，外链 CSS 与 JS
+├── css/
+│   └── style.css   # 全部样式（含 CSS 变量、布局、响应式）
+├── js/
+│   └── main.js     # 图片加载失败兜底脚本
 └── README.md       # 项目说明
+```
+
+`index.html` 通过 `<link rel="stylesheet" href="css/style.css">` 引入样式，
+通过 `<script src="js/main.js" defer></script>` 引入脚本，三份文件需保持同目录结构，缺一不可。
